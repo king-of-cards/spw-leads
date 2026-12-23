@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Colours of the app. Change them here and every screen follows. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
+  --color-brand: #56218f;
+  --color-brand-dark: #3d1469;
+  --color-brand-soft: #ebdffa;
+  --color-brand-tint: #f4edfd;
+  --color-page: #f6f3fc;
+  --color-ink: #1e1630;
+  --color-body: #51476a;
+  --color-muted: #675f78;
+  --color-line: #e6def3;
+  --color-field: #cfc2e3;
+  --color-sand: #e3b45f;
+  --color-lilac: #b79ae0;
+  --color-good: #1f7a5c;
+  --color-bad: #a32020;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink text-sm antialiased;
+  }
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-[18px] bg-white p-5;
+  }
+  .field {
+    @apply mt-1 min-h-11 w-full rounded-[10px] border border-field bg-white px-3 py-2 text-sm font-normal text-ink;
+  }
+  .field-label {
+    @apply block min-w-0 text-[13px] font-semibold text-body;
+  }
+  .btn {
+    @apply min-h-11 rounded-xl border border-brand bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-light {
+    @apply min-h-11 rounded-xl border border-field bg-white px-4 font-semibold text-brand hover:bg-brand-tint disabled:cursor-not-allowed disabled:opacity-60;
+  }
+}
